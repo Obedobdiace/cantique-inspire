@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.wintwop.cantiquesinspires'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.wintwop.cantiquesinspires'
+        minSdk 21
+        targetSdk 36
+        versionCode 23
+        versionName '2.3-test'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // La page contient ses polices et ses textes : ne pas laisser lint bloquer la version finale
+    lint { abortOnError false }
+}

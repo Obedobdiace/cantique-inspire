@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cantiques Inspirés</title>
+<style>
+/*FONTS*/
+:root{--bg:#f4f5f7;--sf:#fff;--ink:#16191e;--mu:#5b626d;--ln:#e0e3e8;--cs:#8a2539;--hos:#0d5a57;--ac:#7d5108;--cv:#38418f;--nm:#2f6120;--nw:#6d2f78;--me:#3d4b5c;--a:var(--cs);--on:#fff}
+.dk{--bg:#0f1215;--sf:#1a1e23;--ink:#eceef0;--mu:#a0a8b3;--ln:#2b3138;--cs:#f0909f;--hos:#6fcac2;--ac:#e6b660;--cv:#a9b2f7;--nm:#9ccf86;--nw:#dda3e8;--me:#b4c3d4;--on:#14171b}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button,input{font:inherit;color:inherit;border:0;background:none;padding:0}
+button{cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+#app{height:100%;max-width:620px;margin:0 auto;display:flex;flex-direction:column}
+#v{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 18px 28px;-webkit-overflow-scrolling:touch}
+.b-cs{--a:var(--cs)}.b-hos{--a:var(--hos)}.b-ac{--a:var(--ac)}.b-cv{--a:var(--cv)}.b-nm{--a:var(--nm)}.b-nw{--a:var(--nw)}.b-me{--a:var(--me)}
+h1,h2,.ser{font-family:Literata,Georgia,serif}
+h1{font-size:29px;line-height:1.15;font-weight:600;letter-spacing:-.01em;padding:22px 0 16px}
+h2{font-size:19px;font-weight:600;padding:28px 0 10px}
+.mu{color:var(--mu)}.sm{font-size:14px}
+/* barres */
+.tabs{display:flex;background:var(--sf);border-top:1px solid var(--ln);padding:6px 6px 8px}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:500;color:var(--mu);padding:6px 0;min-height:52px;border-radius:12px}
+.tabs button.on{color:var(--cs);font-weight:650}
+.bar{display:flex;align-items:center;min-height:58px;padding:0 6px;background:var(--bg)}
+.ib{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex:none}
+.ib:active,.row:active,.tabs button:active{background:var(--ln)}
+.bar .t{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+/* accueil */
+.go{width:100%;display:flex;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:0 16px;height:56px;color:var(--mu)}
+.go svg{margin-right:12px}
+.go.me{margin-top:18px;color:var(--ink);font-weight:600}.go .m{flex:1}
+.fl{display:block;padding-top:16px}.fl span{display:block;font-size:14px;font-weight:600;padding-bottom:6px}.fl textarea{background:var(--sf)}.fl input,.fl select{width:100%;height:52px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:0 14px;font:inherit;-webkit-user-select:text;user-select:text}.fl input:focus,.fl select:focus{outline:2px solid var(--a)}.duo{display:flex;gap:12px}.duo .fl{flex:1;min-width:0}
+.cov{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.bk{position:relative;aspect-ratio:4/5;border-radius:5px 14px 14px 5px;color:#f6e6c1;padding:20px 14px 16px 26px;display:flex;flex-direction:column;overflow:hidden}
+.bk:before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:rgba(0,0,0,.24)}
+.bk b{font:600 22px/1.12 Literata,Georgia,serif}
+.bk span{font-size:14px;margin-top:auto;color:#fff}
+.bk svg{position:absolute;left:12px;right:0;bottom:46px;width:calc(100% - 12px);height:auto}
+.bk:active{opacity:.85}.row,.ch,.bk{touch-action:manipulation}
+.k-cs{background:#7c2033}.k-hos{background:#0d504e}.k-ac{background:#70480a}.k-cv{background:#323a80}.k-nm{background:#2a561d}.k-nw{background:#5f2969}
+@media(min-width:560px){.cov{grid-template-columns:repeat(3,1fr)}}
+/* lignes */
+.row{width:100%;display:flex;align-items:center;min-height:60px;padding:9px 0;border-bottom:1px solid var(--ln);position:relative}
+.n{width:46px;flex:none;font:600 19px/1 Literata,Georgia,serif;color:var(--a);font-variant-numeric:tabular-nums}
+.row .m{flex:1;min-width:0}.row .m div{overflow-wrap:break-word}
+.k{font-size:13px;font-weight:600;color:var(--a);border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:3px 8px;margin-left:10px;flex:none}
+mark{background:none;color:var(--a);font-weight:700}
+.chips{position:relative;display:flex;gap:8px;overflow-x:auto;padding:12px 18px;margin:0 -18px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.ch{flex:none;height:40px;padding:0 15px;border-radius:20px;border:1px solid var(--ln);background:var(--sf);font-size:15px;font-weight:500;white-space:nowrap}
+.ch.on{background:var(--a);border-color:var(--a);color:var(--on)}
+.inp{display:flex;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:16px;height:54px;padding:0 6px 0 16px}
+.inp:focus-within{border-color:var(--a)}
+.inp input{flex:1;min-width:0;height:100%;outline:0;padding:0 12px;-webkit-user-select:text;user-select:text}
+.inp input::placeholder{color:var(--mu)}
+.empty{padding:44px 10px;text-align:center;color:var(--mu)}.empty svg{margin:0 auto 12px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:16px;background:var(--a);color:var(--on);font-weight:650;margin-top:16px;text-align:center}
+.btn[disabled]{opacity:.4}.btn.g{background:none;color:var(--ink);border:1px solid var(--ln)}
+#v>.seg,#v>.stp button{background:var(--sf)}#v>.stp{padding-top:0}
+/* lecture */
+.rd h1{padding:8px 0 6px;font-size:28px}
+.ly{font-family:Literata,Georgia,serif;line-height:1.55;padding-top:18px;overflow-wrap:break-word}
+.st{margin-bottom:1.35em}.st p{padding-left:1.1em;text-indent:-1.1em}
+.st.c{color:var(--a);font-weight:560}
+.st small{display:block;font:650 14px/1 Figtree,sans-serif;margin-bottom:.6em}
+.yt{display:inline-flex;align-items:center;height:46px;padding:0 18px 0 12px;margin-top:12px;border-radius:23px;border:1px solid var(--ln);background:var(--sf);font-weight:600;color:var(--a)}.yt svg{margin-right:6px}
+.act{display:flex;background:var(--sf);border-top:1px solid var(--ln);padding:5px 4px 7px}
+.act button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;min-height:52px;color:var(--ink);border-radius:12px}
+.act button:active{background:var(--ln)}.act b{font-size:18px;line-height:24px;color:var(--a)}
+.act button[disabled]{opacity:.3}
+.on-h{color:var(--cs)}.on-h svg{fill:currentColor}
+/* feuille */
+#ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8,10,13,.55);display:none;align-items:flex-end;justify-content:center;z-index:5}
+#ov.on{display:flex}
+#sh{background:var(--sf);width:100%;max-width:620px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 22px;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media(prefers-reduced-motion:reduce){#sh{animation:none}}
+#sh h2{padding:0 0 12px}
+.dsp{display:flex;align-items:center;min-height:84px;padding:6px 2px}
+.dsp .big{font:600 52px/1 Literata,Georgia,serif;color:var(--a);min-width:112px;font-variant-numeric:tabular-nums}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pad button{height:58px;border-radius:14px;background:var(--bg);font-size:24px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.pad button:active{background:var(--ln)}
+.pad .ok{background:var(--a);color:var(--on);font-size:17px;font-weight:650}.pad .ok[disabled]{opacity:.4}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.keys button{height:62px;border-radius:14px;background:var(--bg);text-align:center;font-weight:650;font-size:18px;line-height:1.15}
+.keys small{display:block;font-weight:400;font-size:13px}.keys .on{background:var(--a);color:var(--on)}
+.seg{display:flex;background:var(--bg);border-radius:14px;padding:4px}
+.seg button{flex:1;text-align:center;height:44px;border-radius:11px;font-weight:500}.seg .on{background:var(--a);color:var(--on)}
+.opt{display:flex;align-items:center;justify-content:space-between;min-height:62px;border-bottom:1px solid var(--ln);width:100%;gap:14px}
+.sw{width:50px;height:30px;border-radius:15px;background:var(--mu);position:relative;flex:none;transition:background .15s}
+.sw:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}
+.sw.on{background:var(--a)}.sw.on:after{left:23px;background:var(--on)}
+.stp{display:flex;align-items:center;justify-content:space-between;padding:4px 0 14px}.stp button{width:64px;height:52px;border-radius:14px;background:var(--bg);text-align:center;font-weight:600}
+textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:12px;resize:none;-webkit-user-select:text;user-select:text}
+textarea:focus{outline:2px solid var(--a)}
+.apr{max-height:38vh;overflow:auto;margin-top:8px}
+.tl{display:flex;justify-content:space-between;align-items:center}#sh .tl h2{padding:0}.un{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row.cs .m div{overflow-wrap:normal}.cb{width:26px;height:26px;border:2px solid var(--mu);border-radius:8px;margin-right:14px;flex:none;color:transparent}.cb svg{width:22px;height:22px;stroke-width:3}.cb.on{background:var(--a);border-color:var(--a);color:var(--on)}
+.lk{height:48px;padding:0 14px;font-weight:650;color:var(--a)}
+.w{display:inline-block;text-indent:0;vertical-align:baseline}.w i{display:block;font:650 .72em/1.25 Figtree,sans-serif;color:var(--a);padding-right:.35em;white-space:nowrap}
+.st.c .w i{color:var(--ink)}
+.ed .w{border-bottom:1px dashed var(--mu);padding:7px 2px 1px;margin-bottom:5px}.ed .w:active{background:var(--ln)}
+#pj{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;color:#fff;display:none;z-index:4}#pj.on{display:block}
+#pb{position:absolute;left:5%;right:5%;top:5%;bottom:9%;display:flex;align-items:center;justify-content:center}
+#pt{font:560 40px/1.28 Literata,Georgia,serif;text-align:center;max-width:100%}#pt.c{color:#ffd98a}#pt small{font:500 .42em/1.6 Figtree,sans-serif;color:#c3c8cf}
+.pz{position:absolute;top:0;bottom:0;z-index:1}.pz:focus-visible{outline-offset:-4px}
+#pj .ib{position:absolute;right:6px;top:6px;z-index:2;color:#aeb4bd}#pn{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:14px;color:#aeb4bd}
+#to{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-size:15px;display:none;z-index:9;max-width:88%;width:max-content;text-align:center}
+a{color:var(--a)}
+</style></head><body><div id="app"><div id="top"></div><div id="v"></div><div id="bot"></div></div><div id="pj"><button class="ib" data-do="pfi" aria-label="Quitter la projection"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="pb"><div id="pt"></div></div><button class="pz" style="left:0;width:32%" data-do="pav" data-a="-1" aria-label="Strophe précédente"></button><button class="pz" style="left:32%;right:0" data-do="pav" data-a="1" aria-label="Strophe suivante"></button><div id="pn"></div></div><div id="ov"><div id="sh" role="dialog" aria-modal="true"></div></div><div id="to" role="status"></div>
+<script type="application/json" id="data">/*DATA*/</script><script type="application/json" id="liens">/*LIENS*/</script>
+<script>
+(function(){
+var N=window.Android||null,$=function(i){return document.getElementById(i)},V=$('v'),TOP=$('top'),BOT=$('bot');
+var B={cs:'Crois Seulement',hos:'Hosanna',ac:'Autres Cantiques',nm:'Nyimbo za Mungu',nw:'Nyimbo za Wokovu',cv:'Convention 2007',me:'Mes chants'},BK=['cs','hos','nm','nw','ac','cv'];
+var LG={fr:'Français',sw:'Swahili',ln:'Lingala',lu:'Luba',en:'Anglais'};
+var K=[['C','Do'],['Db','Ré♭'],['D','Ré'],['Eb','Mi♭'],['E','Mi'],['F','Fa'],['Gb','Sol♭'],['G','Sol'],['Ab','La♭'],['A','La'],['Bb','Si♭'],['B','Si']],KN={};K.forEach(function(k){KN[k[0]]=k[1]});
+var S={fav:[],lists:[],rec:[],keys:{},ch:{},acc:true,size:20,theme:'auto',rep:false,awake:true,book:'cs'};
+try{var o=JSON.parse(localStorage.getItem('ci')||'{}');for(var q in o)S[q]=o[q]}catch(e){}
+function save(){try{localStorage.setItem('ci',JSON.stringify(S))}catch(e){}}
+var H=JSON.parse($('data').textContent).map(function(x){return{id:x[0]+x[1],b:x[0],n:x[1],t:x[2],g:x[3],l:x[4],x:x[5]}}),ID={},BY={};
+S.me=S.me||[];S.mn=S.mn||0;
+function mien(m){return{id:'me'+m.n,b:'me',n:m.n,t:m.t,g:m.g||'',l:m.l,x:m.x,m:m}}
+S.me.forEach(function(m){H.push(mien(m))});BY.me=[];
+H.forEach(function(h){ID[h.id]=h;(BY[h.b]=BY[h.b]||[]).push(h)});
+var YT0={};try{YT0=JSON.parse($('liens').textContent)}catch(e){}var YT=YT0;
+S.fav=S.fav.filter(function(i){return ID[i]});S.rec=S.rec.filter(function(i){return ID[i]});S.lists.forEach(function(l){l.i=l.i.filter(function(i){return ID[i]})});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nm(s){return s.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function key(h,l){var L=l&&l!=='fav'&&getL(l);if(L&&L.k&&L.k[h.id])return L.k[h.id];return S.keys[h.id]!==undefined?S.keys[h.id]:h.g||(S.ch[h.id]?S.ch[h.id].k:'')}
+/* accords : S.ch[id]={k:gamme de saisie, c:{'bloc.ligne.mot':'Am'}} */
+var FL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'],SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],RX=/^[A-G][b#]?[A-Za-z0-9+#]{0,8}(\/[A-G][b#]?)?$/;
+function pit(n){var i=FL.indexOf(n);return i<0?({'C#':1,'D#':3,'F#':6,'G#':8,'A#':10,Cb:11,Fb:4,'E#':5,'B#':0})[n]:i}
+function trn(ch,d,k){var T='CGDAEB'.indexOf(k)>=0?SH:FL;return ch.replace(/(^|\/)([A-G][b#]?)/g,function(m,a,n){return a+T[(pit(n)+d+24)%12]})}
+function ecart(a,b){return a&&b?pit(b)-pit(a):0}
+function degres(k){return[[0,''],[2,'m'],[4,'m'],[5,''],[7,''],[9,'m'],[7,'7'],[10,'']].map(function(x){return trn(k,x[0],k)+x[1]})}
+var P={home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM16.2 16.2L21 21',num:'M5 9h15M4 15h15M10 4L8 20M16 4l-2 16',list:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',heart:'M12 20S4 15 4 9.200A4.200 4.200 0 0112 7a4.200 4.200 0 018 2.200C20 15 12 20 12 20z',share:'M12 15V4M8 8l4-4 4 4M5 13v7h14v-7',plus:'M12 5v14M5 12h14',x:'M6 6l12 12M18 6L6 18',proj:'M4 5h16v11H4zM12 16v4M8 20h8',imp:'M12 4v11M8 11l4 4 4-4M5 16v4h14v-4',up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',edit:'M4 20l1-4L16 5l3 3L8 19z',del:'M9 5h12v14H9l-6-7zM12.500 9.500l5 5M17.500 9.500l-5 5'};
+function I(n){return'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[n]+'"/></svg>'}
+function toast(m){var t=$('to');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display='none'},2200)}
+/* theme */
+function dark(){if(S.theme!=='auto')return S.theme==='nuit';if(N)return N.sombre();return matchMedia('(prefers-color-scheme:dark)').matches}
+function theme(){var d=dark();document.documentElement.className=d?'dk':'';if(N)N.barres(d)}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!PJ)theme()});
+/* navigation */
+var ST=[{p:'home'}],TABS=[['home','Accueil','home'],['search','Chercher','search'],['num','Numéro','num'],['lists','Listes','list'],['set','Réglages','gear']];
+function cur(){return ST[ST.length-1]}
+function go(p,o){cur().y=V.scrollTop;o=o||{};o.p=p;ST.push(o);draw()}
+function tab(p){if(p==='num')return pad();ST=p==='home'?[{p:p}]:[{p:'home'},{p:p}];draw()}
+function back(){if($('ov').className){close();return}if(PJ)return finP();if(cur().e&&cur().p==='read')return A.fin();if(ST.length>1){ST.pop();draw()}else if(N)N.quitter()}
+window.retour=back;
+var EV=null;function draw(){LT++;var c=cur();V.className=c.p==='read'?'rd':'';V.style.padding='';TOP.className=TOP.innerHTML=BOT.innerHTML='';PG[c.p](c);V.scrollTop=c.y||0;
+ var ev=c.p==='read'&&S.awake;if(N&&ev!==EV){EV=ev;N.eveil(ev)}
+ if(['home','search','lists','set'].indexOf(c.p)>=0)BOT.innerHTML='<div class="tabs" role="navigation">'+TABS.map(function(t){return'<button data-do="tab" data-a="'+t[0]+'"'+(c.p===t[0]?' class="on" aria-current="page"':'')+'>'+I(t[2])+t[1]+'</button>'}).join('')+'</div>'}
+function bar(t,r){return'<div class="bar"><button class="ib" data-do="back" aria-label="Retour">'+I('back')+'</button><div class="t">'+esc(t)+'</div>'+(r||'')+'</div>'}
+function row(h,o){o=o||{};var k=key(h,o.l);return'<button class="row b-'+h.b+'" data-do="open" data-a="'+h.id+'"'+(o.l?' data-l="'+o.l+'"':'')+'><span class="n">'+h.n+'</span><span class="m"><div>'+(o.t||esc(h.t))+'</div>'+(o.s?'<div class="mu sm">'+o.s+'</div>':'')+'</span>'+(k?'<span class="k">'+k+'</span>':'')+'</button>'}
+function staff(p){var s='';for(var i=0;i<5;i++)s+='<path d="M0 '+(14+i*7)+'H160" stroke="#f6e6c1" stroke-opacity=".45" fill="none"/>';p.forEach(function(y,i){var x=20+i*25,c=42-y*3.5;s+='<ellipse cx="'+x+'" cy="'+c+'" rx="4.600" ry="3.400" transform="rotate(-20 '+x+' '+c+')" fill="#f6e6c1"/><path d="M'+(x+4.2)+' '+(c-1)+'V'+(c-21)+'" stroke="#f6e6c1" stroke-width="1.300"/>'});return'<svg viewBox="0 -8 160 62" aria-hidden="true">'+s+'</svg>'}
+var MO={cs:[2,1,0,2,4,2],hos:[0,2,4,5,4,2],ac:[4,3,2,1,2,0],cv:[1,1,3,4,3,5],nm:[1,3,5,4,3,1],nw:[3,3,4,2,1,3]};
+var PG={
+home:function(){V.innerHTML='<h1>Cantiques Inspirés</h1><button class="go" data-do="tab" data-a="search">'+I('search')+'Titre, paroles ou numéro</button><div class="cov">'+BK.map(function(b){return'<button class="bk k-'+b+'" data-do="book" data-a="'+b+'"><b>'+B[b]+'</b>'+staff(MO[b])+'<span>'+BY[b].length+' cantiques</span></button>'}).join('')+'</div><button class="go me" data-do="mine">'+I('edit')+'<span class="m">Écrire un chant</span><span class="mu sm">'+(BY.me.length?BY.me.length+' à moi':'')+'</span></button>'+(S.rec.length?'<h2>Chantés récemment</h2>'+S.rec.slice(0,6).map(function(i){return row(ID[i],{s:B[ID[i].b]})}).join(''):'')},
+book:function(c){V.className='b-'+c.b;c.o=c.o||'n';c.l=c.l||'';var ls={},a=BY[c.b].filter(function(h){ls[h.l]=1;return!c.l||h.l===c.l});if(c.o==='a'){a.forEach(function(h){if(!h.s)h.s=nm(h.t)});a=a.slice().sort(function(x,y){return x.s<y.s?-1:1})};
+ TOP.innerHTML=bar(B[c.b],'<button class="ib" data-do="pad" data-a="'+c.b+'" aria-label="Aller au numéro">'+I('num')+'</button>');var L=Object.keys(ls);
+ V.innerHTML='<div class="chips" id="cp"><button class="ch'+(c.o==='n'?' on':'')+'" data-do="ord" data-a="n">Par numéro</button><button class="ch'+(c.o==='a'?' on':'')+'" data-do="ord" data-a="a">De A à Z</button>'+(L.length>1?Object.keys(LG).filter(function(l){return ls[l]}).map(function(l){return'<button class="ch'+(c.l===l?' on':'')+'" data-do="lang" data-a="'+l+'">'+LG[l]+'</button>'}).join(''):'')+'</div><div id="rows"></div>';$('cp').scrollLeft=c.sx||0;rows($('rows'),a,function(h){return row(h)},c.y)},
+search:function(c){TOP.innerHTML='<div style="padding:16px 18px 10px"><div class="inp">'+I('search')+'<input id="q" type="text" enterkeyhint="search" autocomplete="off" aria-label="Rechercher" placeholder="Titre, paroles ou numéro" value="'+esc(c.q||'')+'"><button class="ib" data-do="clr" aria-label="Effacer">'+I('x')+'</button></div></div>';res();if(!c.q)$('q').focus()},
+lists:function(){V.innerHTML='<h1>Mes listes</h1><button class="row" data-do="fav"><span class="n">'+I('heart')+'</span><span class="m"><div>Mon répertoire</div><div class="mu sm">'+cnt(S.fav.length)+'</div></span>'+I('next')+'</button>'+S.lists.map(function(l){return'<button class="row" data-do="list" data-a="'+l.id+'"><span class="n">'+I('list')+'</span><span class="m"><div>'+esc(l.n)+'</div><div class="mu sm">'+cnt(l.i.length)+'</div></span>'+I('next')+'</button>'}).join('')+'<button class="btn" data-do="new">Créer une liste</button><button class="btn g" data-do="imp">Importer une liste reçue</button><p class="mu sm" style="padding-top:14px">Prépare l’ordre des chants d’un culte ou d’une répétition, puis passe de l’un à l’autre en glissant.</p>'},
+mine:function(){TOP.innerHTML=bar('Mes chants');V.className='b-me';V.innerHTML='<button class="btn" style="margin-top:8px" data-do="mnw">'+(S.dr&&!S.dr.n?'Reprendre mon brouillon':'Écrire un chant')+'</button>'+(BY.me.length?'<div style="padding-top:10px">'+BY.me.map(function(h){return row(h)}).join('')+'</div>':'<div class="empty">'+I('edit')+'Écris les paroles, ajoute les accords, puis propose ton chant pour qu’il entre dans l’application.</div>')},
+edit:function(c){var d=S.dr,o=function(a,v){return a.map(function(x){return'<option value="'+x[0]+'"'+(x[0]===v?' selected':'')+'>'+x[1]+'</option>'}).join('')};V.className='b-me';TOP.innerHTML=bar(d.n?'Modifier le chant':'Nouveau chant','<button class="lk b-me" data-do="msv">Enregistrer</button>');
+ V.innerHTML='<label class="fl"><span>Titre</span><input data-f="t" maxlength="90"></label><label class="fl"><span>Paroles</span><textarea data-f="x" rows="13" placeholder="Premier couplet…&#10;&#10;Chœur&#10;Paroles du chœur…&#10;&#10;Deuxième couplet…"></textarea></label><p class="mu sm" style="padding-top:6px">Laisse une ligne vide entre les strophes. Écris « Chœur » seul sur la ligne au-dessus du chœur.</p><button class="btn g" style="margin-top:10px" data-do="mch">Ajouter un chœur</button><div class="duo"><label class="fl"><span>Langue</span><select data-f="l">'+o([['fr','Français'],['sw','Swahili'],['ln','Lingala'],['lu','Luba'],['en','Anglais'],['au','Autre']],d.l)+'</select></label><label class="fl"><span>Gamme</span><select data-f="g">'+o([['','Je ne sais pas']].concat(K.map(function(k){return[k[0],k[0]+' ('+k[1]+')']})),d.g)+'</select></label></div><label class="fl"><span>Auteur du chant</span><input data-f="a" maxlength="80" placeholder="Toi, ou la personne qui l’a écrit"></label>';
+ ['t','x','a'].forEach(function(f){V.querySelector('[data-f='+f+']').value=d[f]||''})},
+list:function(c){var f=c.id==='fav',l=f?{n:'Mon répertoire',i:S.fav}:getL(c.id);TOP.innerHTML=bar(l.n,l.i.length?'<button class="ib" data-do="shl" aria-label="Partager la liste">'+I('share')+'</button><button class="ib" data-do="ed" aria-label="Modifier">'+I(c.e?'x':'edit')+'</button>':'<button class="ib" data-do="ed" aria-label="Modifier">'+I(c.e?'x':'edit')+'</button>');
+ V.innerHTML=(l.i.length?l.i.map(function(i,j){var h=ID[i];if(!c.e)return row(h,{s:B[h.b],l:c.id});return'<div class="row b-'+h.b+'"><span class="n">'+h.n+'</span><span class="m"><div>'+esc(h.t)+'</div></span><button class="ib" data-do="mv" data-a="'+j+'" data-d="-1" aria-label="Monter">'+I('up')+'</button><button class="ib" data-do="mv" data-a="'+j+'" data-d="1" aria-label="Descendre">'+I('down')+'</button><button class="ib" data-do="rm" data-a="'+j+'" aria-label="Retirer">'+I('trash')+'</button></div>'}).join(''):'<div class="empty">'+I(f?'heart':'list')+(f?'Ouvre un cantique et touche le cœur pour le garder ici.':'Ouvre un cantique et touche « Liste » pour l’ajouter ici.')+'</div>')+(c.e&&!f?'<button class="btn g" data-do="dell">Supprimer cette liste</button>':'')},
+set:function(){V.innerHTML='<h1>Réglages</h1>'+prefs()+'<button class="opt" data-do="tg" data-a="awake"><span>Garder l’écran allumé pendant la lecture</span><span class="sw'+(S.awake?' on':'')+'"></span></button><h2>Mes accords</h2><button class="opt" data-do="exa"><span>Envoyer tous mes accords</span><span class="mu sm">'+cnt(Object.keys(S.ch).length)+'</span></button><button class="opt" data-do="imp"><span>Importer des accords ou une liste</span>'+I('imp')+'</button><h2>À propos</h2><p><b>Obed Obdiace</b><br>Concepteur de solutions informatiques et chercheur en intelligence artificielle.</p><div style="padding-top:8px">'+[['mailto:thegestue@gmail.com','thegestue@gmail.com'],['https://wa.me/243895283546?text='+encodeURIComponent('Bonjour, je vous écris depuis l’application Cantiques Inspirés.'),'WhatsApp : +243 895 283 546']].map(function(x){return'<button class="opt" data-do="url" data-a="'+x[0]+'"><span>'+x[1]+'</span>'+I('next')+'</button>'}).join('')+'</div><p style="padding-top:16px">Cette application est inspirée de celle du frère Michée Tshimanga.</p><p class="mu sm" style="padding-top:18px">Version 2.3 (test), '+(H.length-BY.me.length)+' cantiques. Les paroles fonctionnent sans Internet, les vidéos demandent une connexion.</p>'},
+read:function(c){var h=ID[c.id],s=seq(c),i=s.indexOf(c.id),f=S.fav.indexOf(h.id)>=0,k=key(h,c.l),A0=S.ch[h.id],e=c.e;V.className='rd b-'+h.b+(e?' ed':'');
+ TOP.innerHTML=e?bar('Accords en '+k,'<button class="lk b-'+h.b+'" data-do="fin">Terminé</button>'):bar(B[h.b]+' '+h.n,'<button class="ib" data-do="proj" aria-label="Projeter">'+I('proj')+'</button><button class="ib'+(f?' on-h':'')+'" data-do="heart" aria-pressed="'+f+'" aria-label="Mon répertoire">'+I('heart')+'</button><button class="ib" data-do="shs" aria-label="Partager">'+I('share')+'</button>');
+ var o=e?h.x.map(function(b,j){return[b,j]}):suite(h,S.rep),d=A0?ecart(A0.k,k):0,sh=e||(A0&&S.acc);
+ V.innerHTML='<h1>'+esc(h.t)+'</h1>'+(e?'<p class="mu sm">Touche un mot pour poser un accord au-dessus.</p>':LG[h.l]&&h.l!=='fr'?'<div class="mu sm">'+LG[h.l]+'</div>':'')+(e?'':'<div id="yt">'+ecouter(h.id)+'</div>')+'<div class="ly" id="ly" style="font-size:'+S.size+'px">'+o.map(function(q){var b=q[0],j=q[1];return'<div class="st '+b[0]+'">'+(b[0]==='c'?'<small>Chœur</small>':'')+b[1].split('\n').map(function(l,n){return sh?ligne(l,j+'.'+n,A0,d,k,e):'<p>'+esc(l)+'</p>'}).join('')+'</div>'}).join('')+'</div>'+(!e?(h.b==='me'?'<button class="btn" data-do="pro">Proposer ce chant pour tous</button><button class="btn g" data-do="med">Modifier</button><button class="btn g" data-do="mdl">Supprimer</button>':''):'')+(e?'<button class="btn" data-do="cop">Copier le premier couplet sur les autres</button><button class="btn g" data-do="vid">Effacer tous les accords</button>':'');
+ BOT.innerHTML=e?'':'<div class="act b-'+h.b+'"><button data-do="st" data-a="-1"'+(i<=0?' disabled':'')+'>'+I('back')+'Précédent</button><button data-do="aa"><b class="ser">Aa</b>Affichage</button><button data-do="key"><b>'+(k||'—')+'</b>Accords</button><button data-do="add">'+I('plus')+'Liste</button><button data-do="st" data-a="1"'+(i>=s.length-1?' disabled':'')+'>'+I('next')+'Suivant</button></div>'}
+};
+function suite(h,rep){var cs=h.x.filter(function(b){return b[0]==='c'}),o=[];h.x.forEach(function(b,j){o.push([b,j]);var z=h.x.indexOf(cs[0]);if(rep&&cs.length===1&&b[0]==='v'&&z<j&&b[1][0]!=='(')o.push([cs[0],z])});return o}
+function ligne(l,p,A0,d,k,e){var w=l.split(' '),any=false,t=w.map(function(x,i){var a=A0&&A0.c[p+'.'+i];if(a)any=true;var c=a?'<i>'+esc(trn(a,d,k))+'</i>':'';return e?'<span class="w" role="button" data-do="mot" data-a="'+p+'.'+i+'">'+c+esc(x)+'</span>':a?'<span class="w">'+c+esc(x)+'</span>':esc(x)}).join(' ');return'<p'+(any?' class="hc"':'')+'>'+t+'</p>'}
+function cnt(n){return n?n+' cantique'+(n>1?'s':''):'Vide'}
+function getL(id){for(var i=0;i<S.lists.length;i++)if(S.lists[i].id===id)return S.lists[i]}
+function seq(c){if(c.l){return c.l==='fav'?S.fav:getL(c.l).i}return BY[ID[c.id].b].map(function(h){return h.id})}
+function open(id,l,rep){S.rec=[id].concat(S.rec.filter(function(x){return x!==id})).slice(0,20);save();if(rep){ST.pop();ST.push({p:'read',id:id,l:l});draw()}else go('read',{id:id,l:l})}
+function step(d){var c=cur(),s=seq(c),j=s.indexOf(c.id)+d;if(s.indexOf(c.id)>=0&&s[j])open(s[j],c.l,true)}
+/* recherche */
+var IX=0;function idx1(){var h=H[IX++];h.q=nm(h.t);h.w=nm(h.x.map(function(b){return b[1]}).join(' '))}
+function idx(){while(IX<H.length)idx1()}
+(function doux(){var t=Date.now();while(IX<H.length&&Date.now()-t<5)idx1();if(IX<H.length)setTimeout(doux,40)})();
+/* listes longues : l'ecran d'abord, la suite par petits lots */
+var LT=0;function rows(el,a,f,y){var k=++LT,i=Math.min(a.length,Math.max(14,Math.ceil((y||0)/58)+16));el.innerHTML=a.slice(0,i).map(f).join('');
+ (function suite(){if(i>=a.length)return;setTimeout(function(){if(k!==LT)return;el.insertAdjacentHTML('beforeend',a.slice(i,i+20).map(f).join(''));i+=20;suite()},30)})()}
+function hl(s,ws){return s.split(/([^A-Za-zÀ-ÿœŒ0-9]+)/).map(function(p){var n=nm(p);return n&&ws.some(function(w){return n.indexOf(w)===0})?'<mark>'+esc(p)+'</mark>':esc(p)}).join('')}
+function res(){idx();var c=cur(),q=nm(c.q||'');if(!q){V.innerHTML='<div class="empty">'+I('search')+'Écris quelques mots du titre ou des paroles. Les accents ne comptent pas.</div>';return}
+ var ws=q.split(' '),num=/^\d+$/.test(q),r=[];H.forEach(function(h){var s=0;if(num){if(String(h.n)===q)s=9}else if(h.q.indexOf(q)===0)s=8;else if((' '+h.q).indexOf(' '+q)>=0)s=7;else if((' '+h.w).indexOf(' '+q)>=0)s=5;else{var a=' '+h.q+' '+h.w;if(ws.every(function(w){return a.indexOf(' '+w)>=0}))s=ws.every(function(w){return(' '+h.q).indexOf(' '+w)>=0})?6:2}if(s)r.push([s,h])});
+ r.sort(function(a,b){return b[0]-a[0]});
+ V.innerHTML=r.length?'<div class="mu sm" style="padding:2px 0 4px">'+r.length+' résultat'+(r.length>1?'s':'')+'</div><div id="rows"></div>'+(r.length>80?'<p class="empty">Ajoute un mot pour préciser la recherche.</p>':''):'<div class="empty">'+I('search')+'Aucun cantique trouvé. Essaie avec moins de mots.</div>';
+ if(r.length)rows($('rows'),r.slice(0,80),function(x){var h=x[1],s=B[h.b];if(x[0]<6&&!num){var best='',m=0;h.x.forEach(function(b){b[1].split('\n').forEach(function(l){var n=' '+nm(l),k=ws.filter(function(w){return n.indexOf(' '+w)>=0}).length+(n.indexOf(' '+q)>=0?9:0);if(k>m){m=k;best=l}})});s=hl(best,ws)+'<br>'+s}return row(h,{t:num?esc(h.t):hl(h.t,ws),s:s})},c.y)}
+document.addEventListener('input',function(e){if(e.target.id==='q'){cur().q=e.target.value;clearTimeout(res.t);res.t=setTimeout(function(){if(cur().p==='search'){V.scrollTop=0;res()}},140)}if(e.target.id==='ln')$('mk').disabled=!e.target.value.trim()});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='q')e.target.blur();if(e.key==='Enter'&&e.target.id==='ln'&&e.target.value.trim())$('mk').click();if(PJ&&!$('ov').className){if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();avance(1)}if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>=0){e.preventDefault();avance(-1)}}if(e.key==='Escape')back()});
+/* feuilles */
+function sheet(h,b){$('sh').className=b?'b-'+b:'';$('sh').innerHTML=h;$('ov').className='on'}
+function close(){$('ov').className='';D='';if(cur().we)cur().we=false}
+var D='',PB='cs';
+function pad(b){if(b)PB=b;else if(!$('ov').className)PB=S.book;S.book=PB;save();var h=D&&ID[PB+D];
+ sheet('<div class="chips" style="padding:0 18px 4px">'+BK.map(function(x){return'<button class="ch b-'+x+(x===PB?' on':'')+'" data-do="pad" data-a="'+x+'">'+B[x]+'</button>'}).join('')+'</div><div class="dsp"><span class="big">'+(D||'<span class="mu">N°</span>')+'</span><span>'+(h?esc(h.t):'<span class="mu">'+(D?'Ce numéro n’existe pas':'Compose le numéro du cantique')+'</span>')+'</span></div><div class="pad">'+[1,2,3,4,5,6,7,8,9].map(function(n){return'<button data-do="dg" data-a="'+n+'">'+n+'</button>'}).join('')+'<button data-do="bs" aria-label="Effacer un chiffre">'+I('del')+'</button><button data-do="dg" data-a="0">0</button><button class="ok" data-do="ok"'+(h?'':' disabled')+'>Ouvrir</button></div>',PB);var on=$('sh').querySelector('.ch.on'),z=on.parentNode;z.scrollLeft=on.offsetLeft-(z.clientWidth-on.offsetWidth)/2}
+function prefs(){return'<div class="stp"><button data-do="sz" data-a="-2" aria-label="Diminuer le texte" class="ser" style="font-size:15px">A</button><span>Taille du texte : '+S.size+'</span><button data-do="sz" data-a="2" aria-label="Agrandir le texte" class="ser" style="font-size:25px">A</button></div><div class="seg">'+[['auto','Auto'],['jour','Clair'],['nuit','Sombre']].map(function(t){return'<button data-do="th" data-a="'+t[0]+'"'+(S.theme===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div><button class="opt" data-do="tg" data-a="rep"><span>Répéter le chœur après chaque couplet</span><span class="sw'+(S.rep?' on':'')+'"></span></button>'}
+function aa(){sheet('<h2>Affichage</h2>'+prefs()+'<button class="btn" data-do="close">Terminé</button>',ID[cur().id].b)}
+function refresh(){var y=V.scrollTop;cur().y=y;draw();if($('ov').className&&cur().p==='read')aa()}
+function add(){var h=ID[cur().id];sheet('<h2>Ajouter à une liste</h2>'+S.lists.map(function(l){var on=l.i.indexOf(h.id)>=0;return'<button class="opt" data-do="put" data-a="'+l.id+'"><span>'+esc(l.n)+'</span><span class="mu sm">'+(on?'Déjà ajouté':cnt(l.i.length))+'</span></button>'}).join('')+'<button class="btn" data-do="new">Créer une liste</button>',h.b)}
+var PS={};
+function laListe(sel){var c=cur(),l=c.id==='fav'?{n:'Mon répertoire',i:S.fav,id:'fav'}:getL(c.id);return sel?{n:l.n,id:l.id,i:l.i.filter(function(x,i){return PS[i]})}:l}
+function cases(t,L,y,bas,b){var n=Object.keys(PS).length;sheet('<div class="tl"><h2>'+t+'</h2><button class="lk" data-do="psa">'+(n===L.length?'Aucun':'Tout')+'</button></div><div class="apr" role="group">'+L.map(function(x,i){return'<button class="row cs" role="checkbox" aria-checked="'+!!PS[i]+'" data-do="psx" data-a="'+i+'"><span class="cb'+(PS[i]?' on':'')+'"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span><span class="m">'+x+'</span></button>'}).join('')+'</div>'+bas(n),b);$('sh').querySelector('.apr').scrollTop=y||0}
+function partChant(y){var h=ID[cur().id],v=0;cases('Que veux-tu partager ?',h.x.map(function(b){return'<div class="mu sm">'+(b[0]==='c'?'Chœur':'Couplet '+(++v))+'</div><div class="un">'+esc(b[1].split('\n').slice(0,2).join(' '))+'</div>'}),y,function(n){return'<button class="btn" data-do="pse"'+(n?'':' disabled')+'>'+(n===h.x.length?'Partager tout le chant':n?'Partager la sélection ('+n+')':'Choisis au moins une partie')+'</button>'},h.b)}
+function partListe(y){var l=laListe();cases('Partager la liste',l.i.map(function(i){var h=ID[i];return'<div class="un">'+esc(h.t)+'</div><div class="mu sm">'+B[h.b]+' '+h.n+'</div>'}),y,function(n){var d=n?'':' disabled';return'<button class="btn" data-do="shf"'+d+'>Envoyer un fichier ('+n+')</button><p class="mu sm" style="padding-top:8px">Avec les gammes et les accords. Il s’ouvre dans l’application.</p><button class="btn g" data-do="sht"'+d+'>Envoyer un message ('+n+')</button>'})}
+function texte(l){return'Liste : '+l.n+'\n\n'+l.i.map(function(i,j){var h=ID[i],k=key(h,l.id);return(j+1)+'. '+h.t+' ('+B[h.b]+' '+h.n+(k?', '+k:'')+')'}).join('\n')}
+function fichier(t,x){if(N&&N.fichier)N.fichier(t.replace(/[^A-Za-zÀ-ÿ0-9 _-]/g,'').trim()+'.txt',x);else share(t,x)}
+var RE=null,CB={'crois seulement':'cs',cs:'cs',hosanna:'hos',hos:'hos','autres cantiques':'ac',ac:'ac','convention 2007':'cv',convention:'cv',cv:'cv','nyimbo za mungu':'nm',nm:'nm','nyimbo za wokovu':'nw',nw:'nw'};
+function recevoir(x){x=String(x||'').slice(0,900000);var d=litProposition(x);if(d){RP=d;return sheet('<h2>'+esc(d.t)+'</h2><p class="mu sm">Chant proposé'+(d.p?' par '+esc(d.p):'')+(d.a?'. Auteur : '+esc(d.a):'')+'</p><div class="apr" style="white-space:pre-line;padding:8px 0">'+esc(enTexte(d.x))+'</div><button class="btn" data-do="rpo">Ajouter à Mes chants</button><button class="btn g" data-do="close">Annuler</button>','me')}var p=x.split('#accords'),r={n:'Liste importée',i:[],k:{},a:{}};
+ p[0].split(/\r?\n/).slice(0,400).forEach(function(l){var t=l.match(/^[\s*]*liste\s*:\s*(.+)/i);if(t){r.n=t[1].replace(/\*/g,'').trim().slice(0,60);return}
+  var re=/(?:^| )(crois seulement|nyimbo za mungu|nyimbo za wokovu|hosanna|autres cantiques|convention 2007|convention|cs|hos|ac|cv|nm|nw) (?:n |no |numero )?(\d{1,3})(?!\d)/g,m,z=null,q=nm(l);while(m=re.exec(q))z=m;if(!z)return;var i=CB[z[1]]+(+z[2]);if(!ID[i]||r.i.indexOf(i)>=0)return;r.i.push(i);var g=l.match(/,\s*([A-G]b?)\s*\)\s*$/);if(g&&KN[g[1]])r.k[i]=g[1]});
+ if(p[1])try{var a=JSON.parse(p[1].trim());for(var i in a){if(!ID[i]||!a[i]||!KN[a[i].k]||typeof a[i].c!=='object')continue;var c={},n=0;for(var w in a[i].c)if(/^\d+\.\d+\.\d+$/.test(w)&&RX.test(a[i].c[w])){c[w]=a[i].c[w];n++}if(n)r.a[i]={k:a[i].k,c:c}}}catch(e){}
+ if(!r.i.length&&!Object.keys(r.a).length){toast('Aucun cantique reconnu dans ce texte.');return}RE=r;confirme()}
+function confirme(){var r=RE,n=Object.keys(r.a),d=n.filter(function(i){return S.ch[i]&&JSON.stringify(S.ch[i])!==JSON.stringify(r.a[i])}).length;
+ sheet('<h2>'+(r.i.length?esc(r.n):'Accords reçus')+'</h2><p class="mu sm">'+(r.i.length?cnt(r.i.length)+(n.length?', dont '+n.length+' avec accords':''):cnt(n.length))+'</p><div class="apr">'+(r.i.length?r.i:n).map(function(i){var h=ID[i];return'<div class="row b-'+h.b+'"><span class="n">'+h.n+'</span><span class="m"><div>'+esc(h.t)+'</div><div class="mu sm">'+B[h.b]+'</div></span></div>'}).join('')+'</div>'+(d?'<button class="opt" data-do="imw"><span>Remplacer mes accords existants ('+d+')</span><span class="sw'+(r.w?' on':'')+'"></span></button>':'')+'<button class="btn" data-do="imo">Importer</button><button class="btn g" data-do="close">Annuler</button>')}
+window.recu=function(){if(N&&N.recu){var x=N.recu();if(x){if(PJ)finP();recevoir(x)}}};
+/* accords : saisie */
+var MO1='',CR='',CQ='';
+function choix(){var c=cur(),h=ID[c.id],k=key(h,c.l),a=S.ch[h.id],v=a&&a.c[MO1],Q=['','m','7','m7','maj7','sus4','dim'];
+ sheet('<h2>Choisir l’accord</h2><div class="keys">'+degres(k).map(function(x){return'<button data-do="pos" data-a="'+x+'">'+x+'</button>'}).join('')+'</div><p class="mu sm" style="padding:16px 0 8px">Autre accord</p><div class="inp" style="padding:0 6px"><input id="cx" maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="Exemple : F#m7 ou C/E" aria-label="Autre accord"></div><button class="btn" data-do="pox">Poser cet accord</button>'+(v?'<button class="btn g" data-do="ote">Retirer l’accord</button>':''),h.b)}
+function pose(x){var c=cur(),h=ID[c.id],k=key(h,c.l),a=S.ch[h.id]||(S.ch[h.id]={k:k,c:{}});if(x)a.c[MO1]=trn(x,ecart(k,a.k),a.k);else delete a.c[MO1];if(!Object.keys(a.c).length)delete S.ch[h.id];save();close();c.y=V.scrollTop;draw()}
+function setKey(a){var c=cur(),L=c.l&&c.l!=='fav'&&getL(c.l);if(L){L.k=L.k||{};L.k[c.id]=a}else S.keys[c.id]=a;save()}
+function gam(){var c=cur(),h=ID[c.id],k=key(h,c.l),a=S.ch[h.id];sheet('<h2>Gamme et accords</h2>'+(c.we?'<p style="padding-bottom:12px">Choisis d’abord la gamme du chant.</p>':k?'<div class="stp"><button data-do="dt" data-a="-1">−½ ton</button><span><b>'+k+'</b> · '+KN[k]+'</span><button data-do="dt" data-a="1">+½ ton</button></div>':'')+'<div class="keys">'+K.map(function(x){return'<button data-do="sk" data-a="'+x[0]+'"'+(k===x[0]?' class="on"':'')+'>'+x[0]+'<small>'+x[1]+'</small></button>'}).join('')+'</div>'+(c.we?'':(a?'<button class="opt" data-do="tac"><span>Afficher les accords</span><span class="sw'+(S.acc?' on':'')+'"></span></button>':'')+'<button class="btn" data-do="sai">'+(a?'Modifier les accords':'Saisir les accords')+'</button>'+(!c.l&&S.keys[h.id]!==undefined&&h.g?'<button class="btn g" data-do="rk">Revenir à la gamme du recueil ('+h.g+')</button>':'')),h.b)}
+/* projection */
+var PJ=null;
+function projeter(){var c=cur(),h=ID[c.id],d=[{t:h.t,s:B[h.b]+' '+h.n}];suite(h,true).forEach(function(q){var l=q[0][1].split('\n'),n=Math.ceil(l.length/6),z=Math.ceil(l.length/n);for(var i=0;i<l.length;i+=z)d.push({x:l.slice(i,i+z),c:q[0][0]==='c'})});
+ var deja=!!PJ;PJ={d:d,i:0};$('to').style.display='none';$('pj').className='on';if(N&&!deja&&N.projection)N.projection(true);else if(!N&&!deja&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});diapo()}
+function diapo(){var p=PJ,d=p.d[p.i],e=$('pt');e.className=d.c?'c':d.t?'t':'';e.innerHTML=d.t?'<p>'+esc(d.t)+'</p><small>'+esc(d.s)+'</small>':d.x.map(function(l){return'<p>'+esc(l)+'</p>'}).join('');$('pn').textContent=(p.i+1)+' / '+p.d.length;ajuste()}
+function ajuste(){if(!PJ)return;var e=$('pt'),b=$('pb'),lo=14,hi=150,m;while(hi-lo>1){m=(lo+hi)>>1;e.style.fontSize=m+'px';if(e.scrollHeight<=b.clientHeight&&e.scrollWidth<=b.clientWidth)lo=m;else hi=m}e.style.fontSize=lo+'px'}
+window.addEventListener('resize',ajuste);
+function avance(n){var p=PJ,i=p.i+n;if(p.d[i]){p.i=i;return diapo()}var c=cur(),s=seq(c),j=s.indexOf(c.id)+n;if(c.l&&s[j]){open(s[j],c.l,true);projeter();if(n<0){PJ.i=PJ.d.length-1;diapo()}}}
+function finP(){PJ=null;$('pj').className='';if(N&&N.projection){N.projection(false);N.eveil(S.awake)}else if(document.fullscreenElement)document.exitFullscreen();theme()}
+/* chants personnels et propositions */
+var WA='243895283546',LM={fr:'Français',sw:'Swahili',ln:'Lingala',lu:'Luba',en:'Anglais',au:'Autre'};
+function enTexte(x){return x.map(function(b){return(b[0]==='c'?'Chœur\n':'')+b[1]}).join('\n\n')}
+function enBlocs(t){return String(t).replace(/\r/g,'').split(/\n[ \t]*\n+/).map(function(p){var l=p.split('\n').map(function(x){return x.replace(/\s+/g,' ').trim()}).filter(Boolean),k='v';if(l[0]&&/^\W*(ch(œ|oe)ur|refrain|chorus|pambio)\s*\d*\s*:?\W*$/i.test(l[0])){k='c';l.shift()}else if(l.length>1&&/^(couplet|strophe|verse)?\s*\d{0,2}\s*[.:)]?$/i.test(l[0]))l.shift();return[k,l.join('\n')]}).filter(function(b){return b[1]})}
+function versWA(t){var u='https://wa.me/'+WA+'?text='+encodeURIComponent(t);if(u.length>7000&&N){N.partager('Proposition',t);toast('Choisis WhatsApp, puis Obed Obdiace.')}else if(N)N.ouvrir(u);else window.open(u)}
+function poseMien(m){var h=mien(m),o=ID[h.id];if(o){o.t=h.t;o.g=h.g;o.l=h.l;o.x=h.x;o.m=m;o.s=undefined;o.q=nm(o.t);o.w=nm(o.x.map(function(b){return b[1]}).join(' '))}else{H.push(h);ID[h.id]=h;BY.me.push(h)}}
+function ajoute(d){var m={n:d.n||++S.mn,t:d.t,x:d.x,l:d.l,g:d.g,a:d.a};if(d.n){for(var i=0;i<S.me.length;i++)if(S.me[i].n===d.n)S.me[i]=m}else S.me.push(m);poseMien(m);save();return'me'+m.n}
+function proposition(h){return'Nouveau chant pour Cantiques Inspirés\nTitre : '+h.t+'\nLangue : '+(LM[h.l]||'Autre')+'\nGamme : '+(key(h)||'?')+'\nAuteur : '+(h.m.a||'?')+'\nProposé par : '+(S.nom||'?')+'\n\n'+enTexte(h.x)}
+function litProposition(x){if(!/^\W*nouveau chant pour cantiques inspir/i.test(x))return null;var L=x.replace(/\r/g,'').split('\n'),d={t:'',l:'au',g:'',a:'',p:''},i=1,m;for(;i<L.length;i++){if(!L[i].trim())break;m=L[i].match(/^\W*(titre|langue|gamme|auteur|proposé par)\s*:\s*(.*)$/i);if(!m)continue;var v=m[2].trim().slice(0,90),f=m[1].toLowerCase();if(f==='titre')d.t=v;if(f==='langue')for(var k in LM)if(LM[k]===v)d.l=k;if(f==='gamme'&&KN[v])d.g=v;if(f==='auteur'&&v!=='?')d.a=v;if(f==='proposé par'&&v!=='?')d.p=v}d.x=enBlocs(L.slice(i).join('\n').slice(0,20000));return d.t&&d.x.length?d:null}
+var RP=null;
+/* vidéos : fichier texte en ligne, une ligne par cantique (« Hosanna 184 https://youtu.be/... »).
+   La dernière version lue est gardée sur le téléphone. */
+var VIDEOS='https://raw.githubusercontent.com/Obedobdiace/cantique-inspire/main/videos.txt',VT=0;
+function ecouter(id){var v=YT[id];return/^[\w-]{11}$/.test(v||'')?'<button class="yt" data-do="url" data-a="https://www.youtube.com/watch?v='+v+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Écouter</button>':''}
+function litVideos(x){var r={};String(x).split(/\r?\n/).forEach(function(l){if(/^\s*#/.test(l))return;var v=l.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|live|embed)\/)([\w-]{11})(?![\w-])/),m=nm(l.split(/https?:|www\.|youtu/i)[0]).match(/^(crois seulement|nyimbo za mungu|nyimbo za wokovu|hosanna|autres cantiques|convention 2007|convention|cs|hos|ac|cv|nm|nw) ?(?:n |no |numero )?(\d{1,3})(?!\d)/);if(v&&m&&ID[CB[m[1]]+(+m[2])])r[CB[m[1]]+(+m[2])]=v[1]});return r}
+function poseVideos(x){var r=litVideos(x);YT={};for(var i in YT0)YT[i]=YT0[i];for(i in r)YT[i]=r[i];var z=$('yt');if(z&&cur().p==='read')z.innerHTML=ecouter(cur().id)}
+function chercheVideos(){if(!VIDEOS||!window.fetch||Date.now()-VT<600000)return;VT=Date.now();fetch(VIDEOS,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){if(/^\s*</.test(x))throw 0;poseVideos(x);try{localStorage.setItem('ci-videos',x)}catch(e){}}).catch(function(){VT=0})}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)chercheVideos()});
+var ST0;function saveD(){clearTimeout(ST0);ST0=setTimeout(save,400)}
+document.addEventListener('input',function(e){var t=e.target,f=t.getAttribute('data-f');if(f&&S.dr){S.dr[f]=t.value;saveD()}if(t.hasAttribute('data-nom')){S.nom=t.value.trim();saveD()}});
+function share(t,s){if(N)N.partager(t,s);else if(navigator.share)navigator.share({title:t,text:s}).catch(function(){});else toast('Le partage s’ouvre dans l’application Android.')}
+var A={
+tab:function(a){tab(a)},back:back,close:close,book:function(a){S.book=a;save();go('book',{b:a})},open:function(a,e){open(a,e.getAttribute('data-l')||null)},
+ord:function(a){var c=cur();c.o=a;c.y=0;c.sx=$('cp').scrollLeft;draw()},lang:function(a){var c=cur();c.l=c.l===a?'':a;c.y=0;c.sx=$('cp').scrollLeft;draw()},clr:function(){cur().q='';$('q').value='';res();$('q').focus()},
+pad:function(a){pad(a)},dg:function(a){D=D==='0'?a:(D+a).slice(0,3);pad(PB)},bs:function(){D=D.slice(0,-1);pad(PB)},ok:function(){var i=PB+D;if(ID[i]){close();open(i)}},
+fav:function(){go('list',{id:'fav'})},list:function(a){go('list',{id:a})},
+'new':function(){sheet('<h2>Nouvelle liste</h2><div class="inp" style="padding:0 6px"><input id="ln" maxlength="60" placeholder="Culte de dimanche" aria-label="Nom de la liste"></div><button class="btn" id="mk" data-do="mk" disabled>Créer</button>');$('ln').focus()},
+mk:function(){var n=$('ln').value.trim();if(!n)return;var c=cur(),l={id:'l'+Date.now(),n:n,i:c.p==='read'?[c.id]:[]};S.lists.push(l);save();close();if(c.p==='read')toast('Ajouté à « '+n+' »');else draw()},
+put:function(a){var l=getL(a),i=cur().id;if(l.i.indexOf(i)<0){l.i.push(i);save()}close();toast('Ajouté à « '+l.n+' »')},
+ed:function(){var c=cur();c.e=!c.e;c.y=V.scrollTop;draw()},mv:function(a,e){var c=cur(),l=c.id==='fav'?S.fav:getL(c.id).i,i=+a,j=i+ +e.getAttribute('data-d');if(j<0||j>=l.length)return;var t=l[i];l[i]=l[j];l[j]=t;save();c.y=V.scrollTop;draw()},
+rm:function(a){var c=cur(),l=c.id==='fav'?S.fav:getL(c.id).i;l.splice(+a,1);save();c.y=V.scrollTop;draw()},
+dell:function(){sheet('<h2>Supprimer « '+esc(getL(cur().id).n)+' » ?</h2><p class="mu">Les cantiques restent dans les recueils.</p><button class="btn" data-do="dely">Supprimer la liste</button><button class="btn g" data-do="close">Garder la liste</button>')},
+dely:function(){var id=cur().id;S.lists=S.lists.filter(function(l){return l.id!==id});save();close();ST.pop();draw()},
+shl:function(){PS={};var p=0;laListe().i.forEach(function(x,i){PS[i]=1;if(ID[x].b==='me')p=1});partListe();if(p)toast('Tes chants personnels ne s’ouvriront pas chez les autres.')},
+sht:function(){var l=laListe(1);if(!l.i.length)return;close();share(l.n,texte(l))},
+shf:function(){var l=laListe(1),a={};if(!l.i.length)return;l.i.forEach(function(i){if(S.ch[i])a[i]=S.ch[i]});close();fichier('Liste '+l.n,texte(l)+(Object.keys(a).length?'\n\n#accords '+JSON.stringify(a):''))},
+exa:function(){var n=Object.keys(S.ch).length;if(!n)return toast('Tu n’as pas encore saisi d’accords.');fichier('Accords cantiques','Accords de Cantiques Inspirés ('+cnt(n)+')\n\n#accords '+JSON.stringify(S.ch))},
+imp:function(){sheet('<h2>Importer</h2><p class="mu sm" style="padding-bottom:12px">Colle le message reçu. Tu peux aussi écrire un chant par ligne, par exemple « Hosanna 184 ».</p><textarea id="tx" rows="7" aria-label="Texte à importer"></textarea>'+(N&&N.coller?'<button class="btn g" data-do="col">Coller</button>':'')+'<button class="btn" data-do="lir">Continuer</button>')},
+col:function(){$('tx').value=N.coller()||'';if(!$('tx').value)toast('Rien à coller. Copie d’abord le message.')},
+lir:function(){recevoir($('tx').value)},
+imo:function(){var r=RE,n=0;RE=null;if(!r)return;for(var i in r.a)if(!S.ch[i]||r.w){S.ch[i]=r.a[i];n++}
+ if(r.i.length){var l={id:'l'+Date.now(),n:r.n,i:r.i,k:r.k};S.lists.push(l);save();close();ST=[{p:'home'},{p:'lists'},{p:'list',id:l.id}];draw();toast('Liste importée')}else{save();close();draw();toast(n?'Accords importés : '+cnt(n):'Tu avais déjà ces accords.')}},
+imw:function(){RE.w=!RE.w;confirme()},
+shs:function(){PS={};partChant()},
+psx:function(a){if(PS[a])delete PS[a];else PS[a]=1;(cur().p==='read'?partChant:partListe)($('sh').querySelector('.apr').scrollTop)},
+psa:function(){var n=cur().p==='read'?ID[cur().id].x.length:laListe().i.length,t=Object.keys(PS).length===n;PS={};if(!t)for(var i=0;i<n;i++)PS[i]=1;(cur().p==='read'?partChant:partListe)($('sh').querySelector('.apr').scrollTop)},
+pse:function(){var h=ID[cur().id],x=h.x.filter(function(b,i){return PS[i]});if(!x.length)return;close();share(h.t,h.t+'\n'+B[h.b]+' '+h.n+'\n\n'+x.map(function(b){return(b[0]==='c'?'Chœur :\n':'')+b[1]}).join('\n\n'))},
+mine:function(){go('mine')},mnw:function(){if(!S.dr||S.dr.n)S.dr={t:'',x:'',l:'fr',g:'',a:''};save();go('edit')},
+med:function(){var h=ID[cur().id];if(S.dr&&!S.dr.n&&(S.dr.t||S.dr.x))S.dr0=S.dr;S.dr={n:h.n,t:h.t,x:enTexte(h.x),l:h.l,g:h.g,a:h.m.a||''};save();go('edit')},
+mch:function(){var t=V.querySelector('textarea');t.value=t.value.replace(/\s+$/,'')+(t.value.trim()?'\n\n':'')+'Chœur\n';S.dr.x=t.value;save();t.focus();t.setSelectionRange(t.value.length,t.value.length)},
+msv:function(){var d=S.dr,x=enBlocs(d.x),t=d.t.replace(/\s+/g,' ').trim();if(!t)return toast('Écris le titre du chant.');if(!x.length)return toast('Écris les paroles du chant.');var i=ajoute({n:d.n,t:t,x:x,l:d.l,g:d.g,a:(d.a||'').trim()}),mod=d.n;S.dr=S.dr0||null;delete S.dr0;save();ST.pop();if(mod)draw();else{open(i);toast('Chant enregistré dans Mes chants')}},
+mdl:function(){sheet('<h2>Supprimer ce chant ?</h2><p class="mu">Il sera effacé de ce téléphone, y compris de tes listes.</p><button class="btn" data-do="mdy">Supprimer le chant</button><button class="btn g" data-do="close">Garder le chant</button>','me')},
+mdy:function(){var i=cur().id,h=ID[i],k=H.indexOf(h),f=function(x){return x!==i};if(k<IX)IX--;H.splice(k,1);BY.me.splice(BY.me.indexOf(h),1);delete ID[i];S.me=S.me.filter(function(m){return m!==h.m});S.fav=S.fav.filter(f);S.rec=S.rec.filter(f);S.lists.forEach(function(l){l.i=l.i.filter(f)});delete S.keys[i];delete S.ch[i];save();close();ST=ST.filter(function(z){return z.id!==i});draw()},
+pro:function(){sheet('<h2>Proposer ce chant</h2><p>Il est envoyé à Obed Obdiace sur WhatsApp. S’il est retenu, il entrera dans une prochaine version pour tout le monde.</p><label class="fl"><span>Ton nom</span><input data-nom maxlength="60"></label><button class="opt" data-do="dro" role="checkbox" aria-checked="false" style="border:0;margin-top:8px"><span>J’ai écrit ce chant, ou son auteur est d’accord.</span><span class="sw"></span></button><button class="btn" id="pgo" data-do="pry" disabled>Envoyer sur WhatsApp</button>','me');$('sh').querySelector('[data-nom]').value=S.nom||''},
+dro:function(a,e){var w=e.querySelector('.sw'),on=w.className==='sw';w.className=on?'sw on':'sw';e.setAttribute('aria-checked',on);$('pgo').disabled=!on},
+pry:function(){var t=proposition(ID[cur().id]);save();close();versWA(t)},
+rpo:function(){var d=RP;RP=null;if(!d)return;var i=ajoute(d);close();ST=[{p:'home'},{p:'mine'}];open(i);toast('Ajouté à Mes chants')},
+heart:function(){var i=cur().id,j=S.fav.indexOf(i);if(j<0)S.fav.push(i);else S.fav.splice(j,1);if(cur().l==='fav'&&j>=0)cur().l=null;save();cur().y=V.scrollTop;draw();toast(j<0?'Ajouté à Mon répertoire':'Retiré de Mon répertoire')},
+st:function(a){step(+a)},aa:aa,add:add,sz:function(a){S.size=Math.max(14,Math.min(40,S.size+ +a));save();refresh()},th:function(a){S.theme=a;save();theme();refresh()},tg:function(a){S[a]=!S[a];save();refresh()},
+key:gam,dt:function(a){var c=cur(),k=key(ID[c.id],c.l);setKey(FL[(pit(k)+ +a+12)%12]);c.y=V.scrollTop;draw();gam()},
+sk:function(a){var c=cur(),we=c.we;setKey(a);close();c.y=V.scrollTop;if(we){c.e=true;c.y=0}draw()},rk:function(){delete S.keys[cur().id];save();close();cur().y=V.scrollTop;draw()},
+tac:function(){S.acc=!S.acc;save();cur().y=V.scrollTop;draw();gam()},sai:function(){var c=cur();if(!key(ID[c.id],c.l)){c.we=true;return gam()}c.e=true;S.acc=true;c.y=0;close();draw()},fin:function(){var c=cur();c.e=false;c.y=0;draw()},
+mot:function(a){MO1=a;choix()},pos:function(a){pose(a)},ote:function(){pose('')},pox:function(){var x=$('cx').value.trim();x=x.replace(/\s+/g,'').replace(/(^|\/)([a-g])/g,function(m,a,n){return a+n.toUpperCase()});if(!RX.test(x))return toast('Écris un accord comme Am, F#m7 ou C/E.');pose(x)},
+cop:function(){var h=ID[cur().id],a=S.ch[h.id],v=[];h.x.forEach(function(b,j){if(b[0]==='v'&&b[1][0]!=='(')v.push(j)});var src=v[0],ok=a&&Object.keys(a.c).some(function(p){return p.split('.')[0]==src});if(!ok)return toast('Pose d’abord les accords du premier couplet.');var L0=h.x[src][1].split('\n');
+ v.slice(1).forEach(function(j){var L=h.x[j][1].split('\n');if(Object.keys(a.c).some(function(p){return p.split('.')[0]==j}))return;Object.keys(a.c).forEach(function(p){var q=p.split('.');if(q[0]!=src||!L[q[1]])return;var n0=L0[q[1]].split(' ').length-1,n=L[q[1]].split(' ').length-1;a.c[j+'.'+q[1]+'.'+(n0?Math.round(q[2]*n/n0):0)]=a.c[p]})});save();cur().y=V.scrollTop;draw();toast('Accords copiés. Vérifie leur place.')},
+vid:function(){sheet('<h2>Effacer tous les accords de ce chant ?</h2><button class="btn" data-do="vido">Effacer</button><button class="btn g" data-do="close">Garder</button>')},vido:function(){delete S.ch[cur().id];save();close();draw()},
+proj:projeter,pav:function(a){avance(+a)},pfi:finP,
+url:function(a){if(N)N.ouvrir(a);else window.open(a)}
+};
+document.addEventListener('click',function(e){if(e.target.id==='ov')return close();var b=e.target.closest('[data-do]');if(b&&!b.disabled)A[b.getAttribute('data-do')](b.getAttribute('data-a'),b)});
+var tx,ty;V.addEventListener('touchstart',function(e){tx=e.touches.length===1?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});
+V.addEventListener('touchend',function(e){if(tx===null||cur().p!=='read'||cur().e)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>80&&Math.abs(dx)>2.5*Math.abs(dy))step(dx<0?1:-1)},{passive:true});
+try{poseVideos(localStorage.getItem('ci-videos')||'')}catch(e){}theme();draw();window.recu();chercheVideos();
+})();
+</script></body></html>

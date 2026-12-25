@@ -1,0 +1,7 @@
+# Vidéos de Cantiques Inspirés
+# Une ligne par cantique : recueil, numéro, puis le lien YouTube.
+# Exemple (les lignes qui commencent par # sont ignorées) :
+# Hosanna 184 https://youtu.be/XXXXXXXXXXX
+#
+# Recueils : Crois Seulement, Hosanna, Autres Cantiques, Nyimbo za Mungu, Nyimbo za Wokovu, Convention 2007
+
